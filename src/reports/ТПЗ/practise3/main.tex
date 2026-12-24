@@ -1,0 +1,67 @@
+\section*{Мета}
+\addcontentsline{toc}{section}{Мета}
+\indentparagraph Розробити чекліст для тестування сайту CoinGecko за сценаріями з практичної роботи №2.
+
+\section{Завдання}
+Скласти чекліст із чотирьох пунктів по п’ять перевірок у кожному.
+
+\section{Хід виконання}
+Для кожного браузера в чеклісті зазначають один із шести статусів:
+\begin{itemize}
+    \item \textbf{NR (Not run)} — перевірку ще не розпочато;
+    \item \textbf{IP (In Progress)} — перевірка триває;
+    \item \textbf{P (Passed)} — фактичний результат відповідає очікуваному;
+    \item \textbf{F (Failed)} — фактичний результат відрізняється від очікуваного;
+    \item \textbf{B (Blocked)} — інший дефект перешкоджає виконанню перевірки;
+    \item \textbf{S (Skipped)} — перевірку свідомо пропущено. Причину зазначають у коментарі.
+\end{itemize}
+
+Тестування ще не проводилося, тому в усіх рядках зазначено статус NR.
+
+\begingroup
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.1}
+\newcommand{\checkgroup}[2]{\multicolumn{7}{|l|}{\textbf{#1. #2}}\\\hline}
+\newcommand{\webcheck}[3]{#1 & #2 & NR & NR & NR & NR & #3 \\\hline}
+\newcommand{\checktable}[1]{%
+\begin{center}
+\begin{tabularx}{\textwidth}{|c|>{\raggedright\arraybackslash}X|c|c|c|c|>{\raggedright\arraybackslash}p{2.8cm}|}
+\hline
+№ & Назва перевірки & \multicolumn{4}{c|}{Статус} & Коментар \\\cline{3-6}
+& & Opera & Chrome & Edge & Firefox & \\\hline
+#1
+\end{tabularx}
+\end{center}}
+\checktable{
+\checkgroup{1}{Перелік і пошук криптовалют}
+\webcheck{1.1}{Перелік активів доступний без входу}{Гість}
+\webcheck{1.2}{Пошук за назвою знаходить Bitcoin}{bitcoin}
+\webcheck{1.3}{Пошук за тикером знаходить Bitcoin}{BTC}
+\webcheck{1.4}{Пошук ігнорує регістр літер}{BiTcOiN}
+\webcheck{1.5}{За відсутності збігів видно повідомлення}{Невідома назва}
+}
+\checktable{
+\checkgroup{2}{Сторінка активу та графік}
+\webcheck{2.1}{На сторінці Bitcoin видно тикер BTC і ціну}{З переліку}
+\webcheck{2.2}{Графік показує дані за останню добу}{24 години}
+\webcheck{2.3}{Графік показує дані за тиждень}{7 днів}
+\webcheck{2.4}{Графік показує дані за місяць}{1 місяць}
+\webcheck{2.5}{Після зміни валюти ціна й графік подані в євро}{USD → EUR}
+\checkgroup{3}{Вхід і вихід}
+\webcheck{3.1}{Гостю доступна форма входу}{Без авторизації}
+\webcheck{3.2}{Неправильний пароль не дає доступу}{Помилка входу}
+\webcheck{3.3}{Після успішного входу доступний портфель}{Власний запис}
+\webcheck{3.4}{Після виходу знову доступна кнопка входу}{Кінець сеансу}
+\webcheck{3.5}{Для зміни портфеля потрібно увійти знову}{Після виходу}
+\checkgroup{4}{Керування портфелем}
+\webcheck{4.1}{Доданий Bitcoin з’являється в портфелі}{Актив BTC}
+\webcheck{4.2}{Після оновлення сторінки Bitcoin залишається}{Оновлення}
+\webcheck{4.3}{Після повторного входу Bitcoin є у списку}{Новий сеанс}
+\webcheck{4.4}{Вилучений Bitcoin зникає зі списку}{Вилучення}
+\webcheck{4.5}{Після оновлення сторінки Bitcoin відсутній}{Після вилучення}
+}
+\endgroup
+
+\section*{Висновки}
+\addcontentsline{toc}{section}{Висновки}
+\indentparagraph Протягом практичної роботи було складено чекліст для CoinGecko. Я згрупував 20 перевірок за чотирма функціями сайту.

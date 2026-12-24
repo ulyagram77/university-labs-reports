@@ -1,0 +1,77 @@
+\section*{Мета}
+\addcontentsline{toc}{section}{Мета}
+\indentparagraph Навчитися писати й запускати модульні тести мовою Go та перевіряти покриття коду тестами.
+
+\section{Завдання}
+\subsection{Налаштування середовища}
+\indentparagraph Створити модуль Go та підготувати його до тестування за допомогою стандартного пакета \texttt{testing}.
+
+\subsection{Розроблення модульних тестів}
+\indentparagraph Реалізувати дві функції для роботи з цілими числами, написати до них тести та порівняти фактичні результати з очікуваними.
+
+\section{Хід виконання}
+\subsection{Створення модуля}
+\indentparagraph Я створив модуль \texttt{example.com/numbers} у каталозі \texttt{code}. У файлі \texttt{go.mod} вказав версію мови Go 1.22. Для запуску тестів використав Go 1.27.5. Пакет \texttt{testing} входить до стандартної бібліотеки Go, тому встановлювати додаткові залежності не довелося.
+
+У файлі \texttt{numbers.go} я реалізував дві функції:
+\begin{itemize}
+    \item \texttt{IsEven} повертає \texttt{true}, якщо число ділиться на 2 без остачі, і \texttt{false} в іншому випадку;
+    \item \texttt{Sign} повертає $-1$ для від’ємного числа, $0$ для нуля та $1$ для додатного числа.
+\end{itemize}
+
+\subsection{Підготовка тестових даних}
+\indentparagraph Для тестів \texttt{TestIsEven} і \texttt{TestSign} я підготував таблиці у вигляді зрізів структур. Кожен рядок містить назву випадку (\texttt{name}), число (\texttt{n}) та очікуваний результат (\texttt{want}). Метод \texttt{t.Run} запускає кожен випадок як окремий іменований підтест.
+
+\begin{center}
+\begin{tabularx}{\textwidth}{|l|X|l|}
+\hline
+\textbf{Функція} & \textbf{Вхідні числа} & \textbf{Очікуваний результат} \\ \hline
+\texttt{IsEven} & $-4$, $0$, $8$ & \texttt{true} \\ \hline
+\texttt{IsEven} & $-3$, $5$ & \texttt{false} \\ \hline
+\texttt{Sign} & $-7$ & $-1$ \\ \hline
+\texttt{Sign} & $0$ & $0$ \\ \hline
+\texttt{Sign} & $9$ & $1$ \\ \hline
+\end{tabularx}
+\end{center}
+
+\clearpage
+\subsection{Запуск тестів і результати}
+У каталозі \texttt{code} я виконав команду \texttt{go test -v -cover -count=1}.
+
+\indentparagraph Параметр \texttt{-v} показує результат кожного тесту, \texttt{-cover} вмикає вимірювання покриття коду, а \texttt{-count=1} забезпечує повторний запуск без використання збережених результатів.
+
+\indentparagraph Обидва тести завершилися зі статусом \texttt{PASS}. Усі вісім перевірок дали очікувані результати. Зокрема, для нуля функція \texttt{IsEven} повернула \texttt{true}, а \texttt{Sign} — $0$.
+
+\indentparagraph Покриття операторів становило 100\%. Під час тестування кожен оператор обох функцій виконався щонайменше один раз. Повний код функцій і тестів наведено в додатку.
+
+\begin{figure}[h!]
+    \centering
+    \IfFileExists{\assetsDirectory/go-test.png}{
+        \includegraphics[width=.95\textwidth,height=.4\textheight,keepaspectratio]{\assetsDirectory/go-test.png}
+    }{
+        \fbox{\parbox{.9\textwidth}{\centering
+            Місце для скриншота запуску тестів у терміналі}}
+    }
+    \caption{Результати запуску модульних тестів і вимірювання покриття}
+    \label{fig:go-test}
+\end{figure}
+
+\section*{Висновки}
+\addcontentsline{toc}{section}{Висновки}
+\indentparagraph Протягом практичної роботи було розроблено два модульні тести мовою Go. Я навчився добирати вхідні дані для різних гілок функції, порівнювати результати з очікуваними та вимірювати покриття коду. Окрема перевірка нуля дала змогу перевірити випадок, коли обидві умови у функції \texttt{Sign} хибні.
+
+\clearpage
+\section{Додаток}
+\begingroup
+\lstdefinelanguage{GoNumbers}{
+    sensitive=true,
+    morekeywords={package,import,func,return,if,for,range,struct,int,bool,true,false},
+    morestring=[b]"
+}
+\lstset{style=colorEX,language=GoNumbers,tabsize=4,showstringspaces=false}
+Код numbers.go програми:
+\lstinputlisting{\codeDirectory/numbers.go}
+
+Код numbers\_test.go програми:
+\lstinputlisting{\codeDirectory/numbers_test.go}
+\endgroup

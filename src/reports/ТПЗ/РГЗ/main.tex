@@ -1,0 +1,204 @@
+\section*{Мета}
+\addcontentsline{toc}{section}{Мета}
+\indentparagraph Перевірити, як інтернет-магазин Automation Exercise обробляє кількість товару в кошику. Навчитися документувати дефекти й автоматизувати дії користувача в браузері за допомогою Selenium WebDriver і Python.
+
+\section{Завдання}
+\subsection{Тестова документація та ручне тестування}
+\indentparagraph Обрати два функціональні й три нефункціональні види тестування. Визначити тестові дані, порівняти техніки тест-дизайну, скласти чекліст, тест-кейси та баг-репорт із посиланнями на знімки екрана.
+
+\subsection{Робота із Selenium WebDriver}
+\indentparagraph Виконати пошук за ім’ям і прізвищем у Google, заповнити форму реєстрації Yahoo та перевірити вихідний код отриманих сторінок. Реалізувати перехід за першими дозволеними посиланнями англомовної Вікіпедії до статті зі словом Philosophy у назві. Додати код програми.
+
+\section{Хід виконання}
+\subsection{Вибір об’єкта й видів тестування}
+\indentparagraph На сайті \href{https://automationexercise.com/product_details/1}{Automation Exercise} я обрав товар Blue Top за ціною 500 рупій. У полі Quantity початкове значення і мінімум дорівнюють одиниці. За цими даними я визначив, які значення магазин має приймати та якою має бути сума в кошику.
+
+Функціональні перевірки:
+\begin{itemize}
+    \item Функціональність: додавання товару, розрахунок суми й видалення позиції.
+    \item Інтерфейс користувача: початкове значення Quantity, повідомлення про додавання та вміст стовпців Quantity і Total.
+\end{itemize}
+
+Нефункціональні перевірки:
+\begin{itemize}
+    \item Зручність користування: чи зрозуміло з повідомлення, що кількість треба виправити.
+    \item Конфігурація: чи видно суму й кнопку видалення за ширини вікна 1280 та 500 пікселів.
+    \item Надійність: чи зберігається кількість після оновлення сторінки в межах одного сеансу.
+\end{itemize}
+
+\subsection{Вибір тестових даних}
+\indentparagraph Я застосував еквівалентний поділ і аналіз межових значень. Цілі числа розділив на два класи: менші за 1 та від 1 включно. Для перевірки нижньої межі взяв три значення: 0, 1 і 2. У таблиці порівняв ці техніки з іншими, наведеними в завданні.
+
+\medskip
+{\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\linewidth}{|p{3.9cm}|X|X|}
+\hline
+Техніка & Перевага & Обмеження \\ \hline
+Еквівалентний поділ & Достатньо представника кожного класу. & Усередині класу поведінка може відрізнятися. \\ \hline
+Аналіз межових значень & Виявляє помилки на межі допустимого діапазону. & Не охоплює всі значення всередині діапазону. \\ \hline
+Причина та наслідок & Пов’язує комбінації умов із результатами. & За великої кількості умов схема ускладнюється. \\ \hline
+Передбачення помилок & Допомагає швидко підібрати нетипові дані. & Вибір залежить від досвіду тестувальника. \\ \hline
+Попарне тестування & Скорочує кількість комбінацій параметрів. & Може пропустити взаємодію трьох параметрів. \\ \hline
+Матриця відповідності вимог & Показує вимоги без тестів. & Потребує оновлення зі зміною вимог. \\ \hline
+Інтуїтивне тестування & Дозволяє одразу дослідити незвичну поведінку. & Без запису кроків складно повторити тест. \\ \hline
+Вичерпне тестування & Охоплює всі варіанти скінченного набору. & Для великого набору потребує надто багато часу. \\ \hline
+\end{tabularx}\par}
+
+\subsection{Перевірка кошика}
+\indentparagraph Для кожного значення я починав з порожнього кошика в окремому сеансі Chrome. Дії в браузері виконав за допомогою WebDriver, а назву товару, кількість і суму звірив вручну за знімками екрана. Для однієї одиниці кошик показав Rs. 500, для двох --- Rs. 1000.
+
+\indentparagraph Після оновлення сторінки в кошику залишилися дві одиниці. У вузькому вікні я бачив суму й кнопку видалення. Після видалення Blue Top з’явилося повідомлення «Cart is empty!».
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=.47\textwidth,trim=0 250 0 165,clip]{\assetsDirectory/cart1.png}
+    \includegraphics[width=.47\textwidth,trim=0 250 0 165,clip]{\assetsDirectory/cart2.png}
+    \caption{Сума за одну та дві одиниці Blue Top}
+    \label{fig:totals}
+\end{figure}
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=.32\textwidth]{\assetsDirectory/mobile.png}
+    \includegraphics[width=.32\textwidth]{\assetsDirectory/empty.png}
+    \caption{Кошик до та після видалення товару у вузькому вікні}
+    \label{fig:remove}
+\end{figure}
+
+\newpage
+\subsection{Перевірка нижньої межі}
+\indentparagraph Коли я ввів 0 і натиснув Add to cart, сайт показав «Added!». У кошику з’явився рядок Blue Top із кількістю 0 та сумою Rs. 0. Помилка виникла під час додавання: магазин прийняв значення, яке суперечить мінімуму в полі Quantity.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=.74\textwidth,trim=290 235 25 120,clip]{\assetsDirectory/input0.png}
+    \caption{Нуль у полі Quantity перед додаванням товару}
+    \label{fig:zero-input}
+\end{figure}
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=.88\textwidth,trim=0 250 0 165,clip]{\assetsDirectory/cart0.png}
+    \caption{Позиція з кількістю 0 у кошику}
+    \label{fig:zero-cart}
+\end{figure}
+
+\clearpage
+\subsection{Пошук у Google та реєстрація в Yahoo}
+\indentparagraph У Google я ввів запит «Кирило Ульянов» і натиснув кнопку пошуку. Google відкрив сторінку reCAPTCHA. У її HTML програма не знайшла повного імені. Перевірити сторінку результатів пошуку не вдалося.
+
+\indentparagraph У Yahoo я перейшов через Sign in до Create account. У поточній формі ідентифікатори полів починаються з reg-, а дата вводиться в три окремі поля. Програма заповнила їх, ввела ім’я, прізвище, логін testselenium2022 і тимчасовий пароль.
+
+\indentparagraph Згоду з умовами я залишив непозначеною. Форма залишилася відкритою, а перевірка HTML на наявність слова Secure дала False. Обліковий запис не створено.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=.50\textwidth]{\assetsDirectory/google.png}
+    \includegraphics[width=.29\textwidth]{\assetsDirectory/yahoo.png}
+    \caption{Запит Google на підтвердження та заповнені поля Yahoo}
+    \label{fig:forms}
+\end{figure}
+
+\clearpage
+\subsection{Пошук статті про філософію}
+\indentparagraph Програма зчитує назву статті з консолі й переглядає посилання в абзацах у порядку їх появи. Вона пропускає порожні адреси, інші домени, заборонені послідовності та вже відвідані сторінки. Якщо дозволених посилань не залишилося або після 100 переходів мети не досягнуто, результат дорівнює False.
+
+Я ввів Metaphysics. Перше посилання вело на статтю Philosophy. Програма перевірила її заголовок і вивела True.
+
+Відео виконання трьох сценаріїв Selenium додається до звіту окремим файлом.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=.84\textwidth]{\assetsDirectory/wiki.png}
+    \caption{Стаття Philosophy після переходу з Metaphysics}
+    \label{fig:philosophy}
+\end{figure}
+
+\section*{Висновки}
+\addcontentsline{toc}{section}{Висновки}
+\indentparagraph Протягом розрахункової роботи було перевірено кошик магазину. Я виявив, що магазин правильно обчислює суму за одну й дві одиниці, але дозволяє додати нуль одиниць. Саме перевірка значення на одиницю нижче від мінімуму допомогла знайти цей дефект.
+
+\indentparagraph Я реалізував три сценарії на Python і навчився перевіряти результат переходу за заголовком та HTML сторінки. У Вікіпедії програма досягла мети, а в Google і Yahoo я зафіксував, на якому кроці зупинився кожний сценарій.
+
+\clearpage
+\section{Додаток}
+\subsection{Чекліст}
+\begin{tabularx}{\linewidth}{|l|X|l|}
+\hline
+Код & Перевірка & Результат \\ \hline
+CL-01 & Початкове значення Quantity дорівнює 1 & Пройдено \\ \hline
+CL-02 & Одна одиниця коштує 500 рупій & Пройдено \\ \hline
+CL-03 & Дві одиниці коштують 1000 рупій & Пройдено \\ \hline
+CL-04 & Нуль відхиляється з поясненням & Не пройдено \\ \hline
+CL-05 & Оновлення зберігає кількість & Пройдено \\ \hline
+CL-06 & У вузькому вікні видно суму й кнопку видалення & Пройдено \\ \hline
+CL-07 & Після видалення останньої позиції кошик порожній & Пройдено \\ \hline
+\end{tabularx}
+
+\subsection{Тест-кейси}
+\begingroup
+\setlength{\parskip}{4pt}
+\setlength{\reportParagraphIndent}{1.25cm}
+\indentparagraph \textbf{Передумови:} Chrome 159, гостьовий сеанс, порожній кошик, відкрита картка Blue Top.
+
+\textbf{TC-01. Мінімальна допустима кількість.}
+
+\indentparagraph \textbf{Кроки:} перевірити початкове значення 1, натиснути Add to cart, потім View Cart.
+
+\indentparagraph \textbf{Очікувано:} один рядок Blue Top, кількість 1, сума Rs. 500.
+
+\indentparagraph \textbf{Фактично:} усі три значення збіглися.
+
+\indentparagraph \textbf{Статус:} пройдено.
+
+\textbf{TC-02. Зміна кількості та видалення.}
+
+\indentparagraph \textbf{Кроки:} ввести 2, натиснути Add to cart і View Cart. Оновити сторінку, зменшити ширину вікна до 500 пікселів, перевірити суму та натиснути хрестик у рядку товару.
+
+\indentparagraph \textbf{Очікувано:} кількість 2 та сума Rs. 1000 зберігаються до видалення, після нього кошик порожній.
+
+\indentparagraph \textbf{Фактично:} дані збереглися, після видалення з’явилося «Cart is empty!».
+
+\indentparagraph \textbf{Статус:} пройдено.
+
+\begin{samepage}
+\textbf{TC-03. Кількість нижче за мінімум.}
+
+\indentparagraph \textbf{Кроки:} замінити 1 на 0, натиснути Add to cart, перевірити повідомлення й відкрити кошик.
+
+\indentparagraph \textbf{Очікувано:} попередження та порожній кошик.
+
+\indentparagraph \textbf{Фактично:} «Added!», у кошику 0 одиниць.
+
+\indentparagraph \textbf{Статус:} не пройдено.
+\par\end{samepage}
+\par\endgroup
+
+\subsection{Баг-репорт AE-01}
+\begingroup
+\setlength{\parskip}{6pt}
+\setlength{\reportParagraphIndent}{1.25cm}
+\indentparagraph \textbf{Назва:} кошик приймає Blue Top із кількістю 0.
+
+\indentparagraph \textbf{Середовище:} macOS, Google Chrome 159.0.8154.113.
+
+\indentparagraph \textbf{Статус:} відкрито.
+
+\indentparagraph \textbf{Серйозність:} середня.
+
+\indentparagraph \textbf{Кроки відтворення:}
+\begin{enumerate}
+    \item У новому сеансі відкрити \href{https://automationexercise.com/product_details/1}{картку Blue Top}.
+    \item У полі Quantity ввести 0 і натиснути Add to cart.
+    \item У вікні Added! натиснути View Cart.
+\end{enumerate}
+
+\indentparagraph \textbf{Очікуваний результат:} сайт пропонує ввести щонайменше одну одиницю та залишає кошик порожнім.
+
+\indentparagraph \textbf{Фактичний результат:} сайт підтверджує додавання, у рядку товару показано Quantity 0 і Total Rs. 0.
+
+\indentparagraph \textbf{Докази:} \hyperref[fig:zero-input]{введене значення (рис.~\ref{fig:zero-input})} та \hyperref[fig:zero-cart]{рядок кошика (рис.~\ref{fig:zero-cart})}.
+\par\endgroup
+
+\subsection{Програма для Selenium WebDriver}
+Код selenium\_tasks.py програми:
+\lstinputlisting[language=PythonPlus,style=colorEX,basicstyle=\fontsize{11}{13}\fontspec{DejaVuSansMono.ttf},columns=fullflexible,showstringspaces=false]{\codeDirectory/selenium_tasks.py}

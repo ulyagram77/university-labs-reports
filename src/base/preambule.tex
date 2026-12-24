@@ -1,5 +1,11 @@
 \usepackage[a4paper, mag=1000, left=2cm, right=2cm, top=2cm, bottom=2cm, headsep=0.7cm, footskip=1cm]{geometry}
-\setlength{\parindent}{1.25cm}
+% Paragraphs are flush left by default; opt in for long prose paragraphs.
+\setlength{\parindent}{0pt}
+\newlength{\reportParagraphIndent}
+\setlength{\reportParagraphIndent}{1cm}
+\newcommand{\indentparagraph}{%
+    \par\noindent\hspace*{\reportParagraphIndent}\ignorespaces
+}
 \usepackage[english,ukrainian]{babel}
 \usepackage{fontspec}
 \setmainfont{Times New Roman}
@@ -33,6 +39,10 @@
 
 % Hide section labels without changing subsection numbering.
 \titleformat{\section}{\normalfont\Large\bfseries}{}{0pt}{}
+% Stable heading spacing; paragraph indentation is controlled by the report.
+\titlespacing{\section}{0pt}{1.2\baselineskip}{.45\baselineskip}
+\titlespacing{\subsection}{0pt}{.8\baselineskip}{.3\baselineskip}
+\titlespacing{\subsubsection}{0pt}{.6\baselineskip}{.25\baselineskip}
 \titlecontents{section}[0pt]{\addvspace{1em}\bfseries}
   {}{}{\titlerule*[.75pc]{.}\contentspage}
 \titlecontents{subsection}[3.8em]{\addvspace{.3em}}

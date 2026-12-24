@@ -1,0 +1,71 @@
+\section*{Мета}
+\addcontentsline{toc}{section}{Мета}
+\indentparagraph Навчитися налаштовувати Selenium WebDriver для Python і перевіряти роботу вебформи в Google Chrome за допомогою автоматизованого тесту.
+
+\section{Завдання}
+\subsection{Налаштування Selenium WebDriver}
+Підготувати середовище Python для керування браузером Google Chrome.
+
+\subsection{Запуск тесту}
+\indentparagraph Написати й запустити простий тест, описати кроки налаштування та зафіксувати результат.
+
+\section{Хід виконання}
+\subsection{Підготовка середовища}
+Для роботи я використав macOS, Python 3.9.6 та Google Chrome 159.0.8154.113.
+
+\begin{enumerate}
+    \item У терміналі перевірив версію Python командою \texttt{python3 -V}.
+    \item Створив середовище: \texttt{python3 -m venv \textasciitilde/.venvs/tpz-pr10}.
+    \item Через \texttt{pip} цього середовища встановив Selenium 4.36.0. Версію зберіг у файлі \texttt{requirements.txt} для повторного встановлення.
+    \item Перевірив залежності командою \texttt{python -m pip check} у віртуальному середовищі. Конфліктів між пакетами не виявлено.
+    \item Під час першого запуску Selenium Manager підібрав і завантажив драйвер ChromeDriver 159.0.8154.112 для Apple Silicon.
+\end{enumerate}
+
+\subsection{Розроблення тесту}
+Для тестування я обрав навчальну форму Selenium:
+
+\url{https://www.selenium.dev/selenium/web/web-form.html}.
+
+\indentparagraph Тест запускає Chrome у фоновому режимі, відкриває форму та перевіряє заголовок сторінки. Потім він знаходить поле за назвою \texttt{my-text}, вводить слово «Selenium» і перевіряє значення поля. Після натискання кнопки Submit тест зчитує текст елемента з ідентифікатором \texttt{message}. Після завершення тесту браузер закривається навіть у разі помилки.
+
+\clearpage
+\subsection{Запуск і результати тестування}
+\indentparagraph Під час першого запуску WebDriver відкрив сторінку та заповнив поле, але не зміг натиснути кнопку Submit. Я встановив розмір вікна браузера $1440 \times 1200$ пікселів. Під час одного з повторних запусків тест не знайшов повідомлення. Тому я додав очікування до 10 секунд для кнопки й повідомлення.
+
+Команда запуску тесту з каталогу \texttt{code}:
+
+\texttt{\textasciitilde/.venvs/tpz-pr10/bin/python test\_form.py}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{|X|c|c|}
+\hline
+\textbf{Перевірка} & \textbf{Очікуваний результат} & \textbf{Фактичний результат} \\ \hline
+Заголовок сторінки & Web form & Web form \\ \hline
+Значення поля після введення & Selenium & Selenium \\ \hline
+Повідомлення після надсилання форми & Received! & Received! \\ \hline
+\end{tabularx}
+\end{center}
+
+\indentparagraph Усі три перевірки пройшли успішно. Модуль \texttt{unittest} завершив виконання одного тесту зі статусом \texttt{OK}.
+
+\begin{figure}[h!]
+    \centering
+    \IfFileExists{\assetsDirectory/selenium-test.png}{
+        \includegraphics[width=.95\textwidth,height=.4\textheight,keepaspectratio]{\assetsDirectory/selenium-test.png}
+    }{
+        \fbox{\parbox{.9\textwidth}{\centering
+            Місце для скриншота запуску тесту в терміналі}}
+    }
+    \caption{Результат запуску тесту вебформи за допомогою Selenium WebDriver}
+    \label{fig:selenium-test}
+\end{figure}
+
+\section*{Висновки}
+\addcontentsline{toc}{section}{Висновки}
+\indentparagraph Протягом практичної роботи було налаштовано Selenium WebDriver для Python і Google Chrome. Я навчився знаходити елементи сторінки, вводити текст і перевіряти відповідь після надсилання форми. Після налаштування розміру вікна тест успішно натиснув кнопку Submit і підтвердив появу повідомлення «Received!».
+
+\clearpage
+\section{Додаток}
+Код test\_form.py програми:
+\lstinputlisting[language=PythonPlus,style=colorEX,columns=fullflexible,showstringspaces=false]{\codeDirectory/test_form.py}

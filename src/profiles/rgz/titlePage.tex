@@ -1,0 +1,35 @@
+% Поля титульної сторінки: 25 мм ліворуч і 10 мм праворуч.
+\makebox[\linewidth][l]{%
+    \hspace*{5mm}%
+    \begin{minipage}{175mm}
+        \fontsize{14}{18.5}\selectfont
+        \centering
+        МІНІСТЕРСТВО ОСВІТИ І НАУКИ УКРАЇНИ\par
+        \smallskip
+        НАЦІОНАЛЬНИЙ ТЕХНІЧНИЙ УНІВЕРСИТЕТ\par
+        «ХАРКІВСЬКИЙ ПОЛІТЕХНІЧНИЙ ІНСТИТУТ»\par
+        \smallskip
+        Кафедра «\MakeUppercase{\department}»\par
+
+        \vspace{6\baselineskip}
+        \textbf{\MakeUppercase{\subject}}\par
+        \smallskip
+        \taskName\par
+
+        \vspace{5\baselineskip}
+        \hfill
+        \begin{minipage}{\dimexpr\linewidth-4in\relax}
+            \raggedright
+            Виконав:\par
+            студент групи \MakeUppercase{\studyingGroup}\par
+            \fullName\par
+
+            \vspace{\baselineskip}
+            Викладач: \tacherPosition{} \tacherFullName\par
+            Прийнято: \rule[-.15em]{42mm}{.4pt}\par
+            «\rule[-.15em]{8mm}{.4pt}» \rule[-.15em]{25mm}{.4pt} \the\year~р.
+        \end{minipage}\par
+    \end{minipage}%
+}
+\vfill
+\makebox[\linewidth][c]{\hspace*{15mm}Харків-\the\year}
