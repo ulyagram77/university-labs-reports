@@ -8,7 +8,7 @@ description: Create and edit LaTeX reports for laboratory, practical, and calcul
 All paths below are relative to the repository root, not the skill directory.
 Write the report in Ukrainian unless the user requests another language.
 The instructions in this skill are in English; Ukrainian report headings and
-required phrases below must remain Ukrainian.
+examples below are in Ukrainian.
 
 ## 1. Understand the context and create the directory
 
@@ -111,6 +111,27 @@ Follow the template's formatting. Include only the report body: no
 Use ordinary `\section`, `\subsection`, and `\subsubsection` commands;
 never type heading numbers manually.
 
+Write the whole report in the student's own voice. Use first-person singular
+for actions and observations, usually omitting “я” (“перевірив”, “помітив”).
+Use concrete details from this assignment, avoid stock phrases, and never
+mention the assistant or the writing process.
+
+### Paragraph and heading typography
+
+- Use sentence case for headings, not all capitals.
+- Keep the shared heading spacing; do not add ad-hoc blank vertical space
+  around individual headings.
+- Start **every paragraph spanning two or more rendered lines** with
+  `\indentparagraph` (1.25 cm), especially in “Мета” and “Завдання” and
+  immediately after headings or lists. Leave single-line text unindented.
+  `\indent` has no effect because `\parindent=0pt`.
+- Separate paragraphs with blank lines in the source. Ensure a consistent
+  visible gap between paragraphs and above and below each table. Where the
+  template provides no gap, use `\par\smallskip` once at the boundary.
+  Never simulate paragraphs with tabs, repeated spaces, or `\\`.
+- Keep the base font size and styles for ordinary prose. Scope any necessary
+  size change to the specific element that needs it, such as a wide table.
+
 Section order:
 
 1. Objective: `\section*{Мета}` and `\addcontentsline{toc}{section}{Мета}`.
@@ -132,12 +153,18 @@ they will add images later, prepare figure blocks with specific descriptive
 filenames, captions, and unique labels in advance. Do not add figure blocks
 or placeholders when images are not needed.
 
+Refer to every figure in the paragraph discussing it, e.g.
+`Після входу відкрилася сторінка профілю (рис.~\ref{fig:profile}).`
+Use a unique `\label` after `\caption` and never type figure numbers manually.
+Center both the image and the full caption, including multiline captions.
+
 For future files, check for existence so a missing image does not prevent
 compilation. Adding the file should make the image appear automatically:
 
 ```latex
 \begin{figure}[h!]
     \centering
+    \captionsetup{justification=centering}
     \IfFileExists{\assetsDirectory/task1-result.png}{
         \includegraphics[width=.9\textwidth]{\assetsDirectory/task1-result.png}
     }{
@@ -155,12 +182,8 @@ Distinguish expected results from observed results.
 
 ### Conclusions
 
-Generate conclusions from the student's perspective, using the first person.
-Preserve the template's opening **“Протягом лабораторної роботи було…”**,
-then naturally continue with phrases such as “я реалізував…”,
-“я дослідив…”, or “я навчився…”. For another assignment type, adjust
-“лабораторної” accordingly.
-Describe the specific work and skills gained in relation to the objective.
+Explain in first person what you did, what you learned, and how the
+results relate to the objective. Tailor the opening to the assignment.
 Do not attribute unsupported actions or results to the student.
 
 ### Optional code appendix
@@ -207,7 +230,9 @@ entirely. Do not create empty listings, invented code files, or code placeholder
   requires `BUILDS_FOLDER`.
 - Check logs and confirm the PDF was refreshed, not just Make's exit status.
   The default output is `build/main.pdf`; respect build-directory overrides.
-  Inspect the PDF when possible. Never claim a successful build or visual
+  Inspect the PDF when possible for multiline paragraph indents, paragraph
+  and table spacing, consistent font sizes, centered captions, and correct
+  figure references. Never claim a successful build or visual
   inspection that was not performed.
 - Do not automatically install dependencies, delete builds, or change
   infrastructure to work around errors.
